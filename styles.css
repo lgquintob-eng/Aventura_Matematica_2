@@ -1,0 +1,574 @@
+/* =====================================
+   AVENTURA MATEMÁTICA
+   Diseño general
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --azul: #5875e8;
+    --azul-oscuro: #354fb5;
+    --morado: #916bd8;
+    --amarillo: #ffd45c;
+    --verde: #35ad7c;
+    --rojo: #e76e79;
+    --fondo: #f3f5ff;
+    --texto: #303b56;
+    --blanco: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.encabezado {
+    background: linear-gradient(120deg, #5475e9, #9476dc);
+    color: white;
+    padding: 22px 5%;
+    border-bottom: 6px solid var(--amarillo);
+}
+
+.encabezado-contenido {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: clamp(1.4rem, 4vw, 2.5rem);
+    font-weight: 900;
+}
+
+.encabezado p {
+    margin: 5px 0 0;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* BOTÓN PARA REGRESAR AL INICIO */
+
+.btn-inicio {
+    background: white;
+    color: var(--azul-oscuro);
+    border: 3px solid #dfe5ff;
+    border-radius: 15px;
+    padding: 12px 17px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-inicio:hover {
+    background: #fff3c9;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   CONTENEDOR Y PANTALLAS
+===================================== */
+
+.contenedor {
+    width: min(920px, 92%);
+    margin: 35px auto 55px;
+    min-height: 55vh;
+}
+
+.pantalla {
+    display: none;
+}
+
+.pantalla.activa {
+    display: block;
+    animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   PANELES
+===================================== */
+
+.panel {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: clamp(22px, 5vw, 42px);
+    box-shadow: 0 12px 35px rgba(45, 60, 120, 0.09);
+}
+
+.portada {
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+}
+
+h2 {
+    color: var(--azul-oscuro);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin: 10px 0 18px;
+}
+
+h3 {
+    color: var(--morado);
+    font-size: 1.35rem;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* =====================================
+   MASCOTA Y ETIQUETAS
+===================================== */
+
+.mascota {
+    font-size: 5rem;
+    margin: 10px 0;
+    animation: flotar 2.2s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    50% {
+        transform: translateY(-9px) rotate(3deg);
+    }
+}
+
+.etiqueta {
+    color: var(--morado);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+button {
+    font-family: inherit;
+}
+
+.btn-principal,
+.btn-secundario,
+.btn-salir {
+    border: none;
+    border-radius: 15px;
+    padding: 14px 22px;
+    margin: 8px 5px;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-principal {
+    background: var(--azul);
+    color: white;
+    box-shadow: 0 5px 0 var(--azul-oscuro);
+}
+
+.btn-secundario {
+    background: #eeeaff;
+    color: #6548b1;
+}
+
+.btn-salir {
+    display: block;
+    margin: 18px auto 0;
+    background: #fff0d8;
+    color: #875b12;
+}
+
+.btn-principal:hover,
+.btn-secundario:hover,
+.btn-salir:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =====================================
+   FORMULARIO
+===================================== */
+
+form {
+    max-width: 520px;
+    margin: auto;
+    display: grid;
+    gap: 10px;
+}
+
+label {
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    border: 2px solid #dce2f5;
+    border-radius: 12px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--texto);
+    background: white;
+}
+
+input:focus,
+select:focus {
+    outline: 3px solid #dce3ff;
+    border-color: var(--azul);
+}
+
+form .btn-principal {
+    margin-top: 18px;
+}
+
+/* =====================================
+   PERCEPCIÓN E INFORMACIÓN
+===================================== */
+
+#contenidoPercepcion,
+#contenidoInformacion {
+    margin-top: 22px;
+}
+
+.reto-percepcion {
+    background: #f1efff;
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+}
+
+.operacion {
+    font-size: 2.3rem;
+    font-weight: 900;
+    color: var(--azul-oscuro);
+    margin: 18px;
+}
+
+.leccion {
+    background: #f0f6ff;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.pasos-suma {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.paso {
+    background: white;
+    border: 2px solid #dce4ff;
+    border-radius: 14px;
+    padding: 16px 22px;
+    font-size: 1.35rem;
+    font-weight: 900;
+}
+
+/* =====================================
+   EVALUACIÓN
+===================================== */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.dato {
+    background: #f0f2ff;
+    border-radius: 14px;
+    padding: 13px 8px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.dato strong {
+    display: block;
+    color: var(--azul-oscuro);
+    font-size: 1.4rem;
+    margin-top: 5px;
+}
+
+/* BARRA DE PROGRESO */
+
+.progreso {
+    margin: 20px 0;
+}
+
+.progreso p {
+    font-weight: 900;
+    color: var(--azul-oscuro);
+}
+
+.barra {
+    width: 100%;
+    height: 14px;
+    background: #e5e8f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #45c99b, #6685ef);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+/* PREGUNTA */
+
+.pregunta {
+    background: #fff7dd;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    font-size: clamp(1.8rem, 5vw, 2.7rem);
+    font-weight: 900;
+    color: #795515;
+    margin: 15px 0;
+}
+
+/* OPCIONES A, B Y C */
+
+.opciones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.opcion {
+    min-height: 75px;
+    border: 3px solid #dfe4ff;
+    border-radius: 16px;
+    background: #f5f6ff;
+    color: var(--azul-oscuro);
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.opcion:hover {
+    background: #e9edff;
+    border-color: var(--azul);
+}
+
+.opcion.seleccionada {
+    border-color: var(--morado);
+    background: #eee7ff;
+}
+
+.opcion.correcta {
+    border-color: var(--verde);
+    background: #e4f8ef;
+}
+
+.opcion.incorrecta {
+    border-color: var(--rojo);
+    background: #fff0f0;
+}
+
+/* RETROALIMENTACIÓN */
+
+.retroalimentacion {
+    min-height: 45px;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 900;
+    margin: 12px 0;
+}
+
+.retroalimentacion:empty {
+    display: none;
+}
+
+/* NAVEGACIÓN ENTRE PREGUNTAS */
+
+.navegacion-preguntas {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.nota-pequena {
+    text-align: center;
+    color: #68738b;
+    font-size: 0.88rem;
+}
+
+/* =====================================
+   HISTORIAL Y TABLAS
+===================================== */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e5e8f2;
+    text-align: left;
+    font-size: 0.92rem;
+}
+
+th {
+    background: #eef0ff;
+    color: #4358b3;
+}
+
+.vacio {
+    background: #f4f5fc;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+}
+
+.estado {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    font-weight: 900;
+}
+
+.estado-completada {
+    background: #e2f7ed;
+    color: #18764d;
+}
+
+.estado-pendiente {
+    background: #fff1d9;
+    color: #8c5b08;
+}
+
+/* =====================================
+   RESULTADOS
+===================================== */
+
+.resumen-resultados {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.resumen-resultados div {
+    background: #f0f2ff;
+    border-radius: 14px;
+    padding: 17px;
+    text-align: center;
+}
+
+.resumen-resultados strong {
+    display: block;
+    color: var(--azul-oscuro);
+    font-size: 1.5rem;
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #68738b;
+    font-weight: 800;
+}
+
+/* =====================================
+   ACCESIBILIDAD Y ADAPTACIÓN
+===================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+    .encabezado-contenido {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .encabezado p {
+        text-align: left;
+    }
+
+    .estadisticas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .opciones {
+        gap: 7px;
+    }
+
+    .opcion {
+        min-height: 65px;
+        font-size: 1.2rem;
+    }
+
+    .navegacion-preguntas .btn-principal,
+    .navegacion-preguntas .btn-secundario {
+        flex: 1;
+    }
+}

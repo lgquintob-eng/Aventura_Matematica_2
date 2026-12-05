@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Aventura Matemática!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <div>
+                <h1>🌈 ¡AVENTURA MATEMÁTICA!</h1>
+                <p>Aprendo jugando con los números</p>
+            </div>
+
+            <<button id="btnInicio" class="btn-inicio" type="button" hidden>
+    🏠 Regresar al inicio
+</button>
+            </button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- PORTADA -->
+        <section id="portada" class="pantalla activa">
+            <div class="panel portada">
+                <div class="mascota">🤖</div>
+                <h2>¡Hola, explorador matemático!</h2>
+                <p>Prepárate para aprender a sumar, superar desafíos y divertirte con los números.</p>
+
+                <button id="btnComenzar" class="btn-principal" type="button">
+                    🚀 Comenzar aventura
+                </button>
+
+                <button id="btnHistorial" class="btn-secundario" type="button">
+                    📚 Historial de pruebas
+                </button>
+            </div>
+        </section>
+
+        <!-- DATOS DEL ESTUDIANTE -->
+        <section id="datosEstudiante" class="pantalla">
+            <div class="panel">
+                <h2>👋 ¡Vamos a conocerte!</h2>
+
+                <form id="formEstudiante">
+                    <label for="nombre">Nombre del estudiante</label>
+                    <input type="text" id="nombre" required maxlength="70" placeholder="Escribe tu nombre">
+
+                    <label for="edad">Edad</label>
+                    <input type="number" id="edad" min="5" max="15" required placeholder="Escribe tu edad">
+
+                    <label for="grado">Grado</label>
+                    <select id="grado" required>
+                        <option value="">Selecciona tu grado</option>
+                        <option value="2.º">Segundo</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+
+                    <div id="campoOtroGrado" hidden>
+                        <label for="gradoEspecifico">Especifica tu grado</label>
+                        <input type="text" id="gradoEspecifico" placeholder="Escribe tu grado">
+                    </div>
+
+                    <button type="submit" class="btn-principal">
+                        Continuar ➜
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- INTRODUCCIÓN -->
+        <section id="introduccion" class="pantalla">
+            <div class="panel portada">
+                <p class="etiqueta">Nivel de introducción · 5 minutos</p>
+                <div class="mascota">🤖</div>
+                <h2>¡Bienvenido a esta aventura!</h2>
+                <p>Hoy aprenderemos a sumar jugando. Observaremos, descubriremos y resolveremos desafíos matemáticos.</p>
+                <p><strong>¿Estás preparado?</strong></p>
+
+                <button id="btnIniciarPercepcion" class="btn-principal" type="button">
+                    ¡Comenzar! 🚀
+                </button>
+            </div>
+        </section>
+
+        <!-- PERCEPCIÓN -->
+        <section id="percepcion" class="pantalla">
+            <div class="panel">
+                <p class="etiqueta">Nivel de percepción · 10 minutos</p>
+                <h2>👀 ¡Observa y descubre!</h2>
+                <p>Observa la situación y selecciona la respuesta correcta.</p>
+                <div id="contenidoPercepcion"></div>
+            </div>
+        </section>
+
+        <!-- INFORMACIÓN -->
+        <section id="informacion" class="pantalla">
+            <div class="panel">
+                <p class="etiqueta">Nivel de información · 15 minutos</p>
+                <h2>💡 ¡Aprendamos a sumar!</h2>
+                <div id="contenidoInformacion"></div>
+
+                <button id="btnIniciarProcesamiento" class="btn-principal" type="button">
+                    Comenzar los desafíos 🚀
+                </button>
+            </div>
+        </section>
+
+        <!-- PROCESAMIENTO -->
+        <section id="procesamiento" class="pantalla">
+            <div class="panel">
+                <p class="etiqueta">Nivel de procesamiento · 15 minutos</p>
+                <h2>🧠 ¡Desafío matemático!</h2>
+
+                <div class="estadisticas">
+                    <div class="dato">✅ Correctas<strong id="correctCount">0</strong></div>
+                    <div class="dato">❌ Incorrectas<strong id="wrongCount">0</strong></div>
+                    <div class="dato">⭐ Puntos<strong id="scoreCount">0</strong></div>
+                    <div class="dato">⏱️ Tiempo<strong id="quizTimer">00:00</strong></div>
+                </div>
+
+                <div class="progreso">
+                    <p id="progressText">Pregunta 1 de 10</p>
+                    <div class="barra">
+                        <div id="progressBar"></div>
+                    </div>
+                </div>
+
+                <h3 id="questionNumber">Pregunta 1</h3>
+                <div id="preguntaActual" class="pregunta"></div>
+                <div id="quizChoices" class="opciones"></div>
+                <div id="quizFeedback" class="retroalimentacion" aria-live="polite"></div>
+
+                <div class="navegacion-preguntas">
+                    <button id="btnPreguntaAnterior" class="btn-secundario" type="button">
+                        ← Anterior
+                    </button>
+
+                    <button id="btnPreguntaSiguiente" class="btn-principal" type="button">
+                        Siguiente →
+                    </button>
+                </div>
+
+                <button id="btnGuardarSalir" class="btn-salir" type="button">
+                    Guardar y salir
+                </button>
+
+                <p class="nota-pequena">
+                    Si sales antes de terminar, podrás continuar tu prueba otro día.
+                </p>
+            </div>
+        </section>
+
+        <!-- CIERRE -->
+        <section id="cierre" class="pantalla">
+            <div class="panel portada">
+                <p class="etiqueta">Nivel de cierre · 5 minutos</p>
+                <div class="mascota">🏆</div>
+                <h2>¡Excelente trabajo!</h2>
+                <p>Has llegado al final de tu aventura matemática. ¡Sigue aprendiendo y practicando!</p>
+
+                <button id="btnVerResultados" class="btn-principal" type="button">
+                    Ver mis resultados
+                </button>
+            </div>
+        </section>
+
+        <!-- RESULTADOS -->
+        <section id="resultados" class="pantalla">
+            <div class="panel">
+                <h2>🏆 Resultados de tu aventura</h2>
+                <div id="contenidoResultados"></div>
+            </div>
+        </section>
+
+        <!-- HISTORIAL -->
+        <section id="historial" class="pantalla">
+            <div class="panel">
+                <h2>📚 Historial de pruebas</h2>
+                <p>Consulta aquí las evaluaciones iniciadas, completadas y pendientes.</p>
+                <div id="listaHistorial"></div>
+            </div>
+        </section>
+
+        <!-- DETALLE DE RESULTADOS -->
+        <section id="detalleResultados" class="pantalla">
+            <div class="panel">
+                <h2>📋 Detalle de la prueba</h2>
+                <div id="detallePrueba"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>🌈 Aventura Matemática</p>
+        <p>Aprendo jugando con los números</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
